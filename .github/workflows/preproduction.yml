@@ -1,0 +1,53 @@
+name: Déployer la préproduction par SFTP
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mowd-preproduction
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: preproduction
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Vérifier le PHP et préparer les fichiers de la vitrine
+        run: |
+          git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD -- index.php home-modern.php partials indeform css js img style.css .htaccess mentions-legales.html robots.txt sitemap.xml | tar -x -C "$RUNNER_TEMP/site"
+
+      - name: Transférer vers le répertoire de préproduction
+        env:
+          STAGING_DIR: ${{ vars.STAGING_DIR }}
+          SFTP_USER: ${{ vars.SFTP_USER }}
+          SFTP_PRIVATE_KEY: ${{ secrets.SFTP_PRIVATE_KEY }}
+          SFTP_KNOWN_HOSTS: ${{ vars.SFTP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${STAGING_DIR:?Répertoire de préproduction requis}" "${SFTP_USER:?}" "${SFTP_PRIVATE_KEY:?}" "${SFTP_KNOWN_HOSTS:?}"
+          [[ "$STAGING_DIR" =~ ^(/[[:alnum:]_.-]+)+$ ]]
+          [[ "$STAGING_DIR" != */.. && "$STAGING_DIR" != */../* && "$STAGING_DIR" != */. && "$STAGING_DIR" != */./* ]]
+          [[ "$STAGING_DIR" != /home/mowdjcey/public_html && "$STAGING_DIR" != /public_html ]]
+          [[ "$SFTP_USER" =~ ^[[:alnum:]_][[:alnum:]_.-]*$ ]]
+          umask 077
+          key="$RUNNER_TEMP/deploy-key"
+          hosts="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$SFTP_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$hosts"
+          cd "$RUNNER_TEMP/site"
+          sftp -b - -P 5022 -i "$key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" "$SFTP_USER@node44-eu.n0c.com" <<SFTP
+          cd "$STAGING_DIR"
+          ls .mowd-preproduction
+          put -r *
+          put .htaccess
+          SFTP
