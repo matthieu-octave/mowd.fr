@@ -1,0 +1,14 @@
+name: Vérifier la vitrine PHP
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  syntaxe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la syntaxe des fichiers PHP suivis
+        run: git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l

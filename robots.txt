@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /omnitrust/
+
+Sitemap: https://mowd.fr/sitemap.xml
+

@@ -1,0 +1,34 @@
+# Ce dossier contient aussi des sites clients et des archives d’hébergement.
+# Autoriser explicitement les fichiers de la vitrine après vérification.
+/*
+!/.gitignore
+!/.github/
+!/.github/workflows/
+!/README.md
+!/home-modern.php
+!/index.php
+!/.htaccess
+!/mentions-legales.html
+!/robots.txt
+!/sitemap.xml
+!/partials/
+!/indeform/
+!/css/
+/css/*
+!/css/mowd*.css
+!/js/
+/js/*
+!/js/mowd.js
+!/js/jquery.easing.min.js
+!/js/scripts.js
+!/img/
+/img/*
+!/img/brand-proposals/
+!/img/favicon.png
+!/img/logo_ext_blanc.png
+!/img/logo_ext_blanc.svg
+!/img/logo_ext_noir.svg
+!/img/couverture-google.jpg
+!/style.css
+!/img/header-bg.jpg
+!/img/map-image.png

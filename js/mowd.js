@@ -1,0 +1,29 @@
+(() => {
+  'use strict';
+  const header = document.querySelector('[data-site-header]');
+  const headerLogo = document.querySelector('[data-site-logo]');
+  const agencySection = document.querySelector('#agence');
+  const backToTop = document.querySelector('[data-back-to-top]');
+  const navigation = document.querySelector('#navigation-principale');
+  const navLinks = [...document.querySelectorAll('.navbar .nav-link[href^="#"]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const updateHeaderTheme = () => {
+    if (!header || !agencySection) return;
+    const becomesDark = window.scrollY + header.offsetHeight >= agencySection.offsetTop;
+    header.classList.toggle('is-dark', becomesDark);
+    if (headerLogo) headerLogo.src = becomesDark ? headerLogo.dataset.logoLight : headerLogo.dataset.logoDark;
+  };
+  const updateScrollState = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 18);
+    updateHeaderTheme();
+    backToTop?.classList.toggle('is-visible', window.scrollY > 620);
+  };
+  updateScrollState();
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  navLinks.forEach((link) => link.addEventListener('click', () => { if (navigation?.classList.contains('show') && window.bootstrap) window.bootstrap.Collapse.getOrCreateInstance(navigation).hide(); }));
+  const sections = navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) { const observer = new IntersectionObserver((entries) => { const entry = entries.find((candidate) => candidate.isIntersecting); if (!entry) return; navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`)); }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 }); sections.forEach((section) => observer.observe(section)); }
+  document.querySelectorAll('[data-current-year]').forEach((node) => { node.textContent = String(new Date().getFullYear()); });
+  const rotatingWord = document.querySelector('[data-rotator]'); const words = ['mieux pensés.', 'mieux construits.', 'mieux pilotés.']; let index = 0;
+  if (rotatingWord && !reduceMotion) window.setInterval(() => { rotatingWord.classList.add('is-changing'); window.setTimeout(() => { index = (index + 1) % words.length; rotatingWord.textContent = words[index]; rotatingWord.classList.remove('is-changing'); }, 160); }, 3100);
+})();

@@ -1,0 +1,6 @@
+<section class="indeform-section" id="indeform" aria-labelledby="indeform-title">
+    <div class="container mowd-shell indeform-layout">
+        <div class="indeform-product-card"><div class="product-card-top"><span class="product-mark">iF</span><strong>Indé’Form</strong><small>Une solution MOWD</small></div><div class="product-card-body"><p class="eyebrow"><span></span> Pensé pour le terrain</p><h2>Des outils utiles aux indépendants de la formation.</h2><p>Indé’Form construit un environnement cohérent pour aider les professionnels de la formation à piloter leur activité sans la complexifier.</p><div class="product-mini-list"><span>Form’Pilot</span><span>Interventions</span><span>Préparation de facturation</span></div><a class="button button-primary" href="/indeform/">Découvrir Indé’Form</a></div></div>
+        <div class="indeform-copy"><p class="eyebrow"><span></span> Un produit maison</p><h2 id="indeform-title">Une même exigence, appliquée à un besoin métier précis.</h2><p>Form’Pilot est le copilote des indépendants de la formation. Il est né d’une réalité de terrain : suivre ses interventions, rassembler les bonnes informations et préparer plus sereinement sa facturation.</p><a class="text-link" href="/indeform/formpilot/">Explorer Form’Pilot</a></div>
+    </div>
+</section>
