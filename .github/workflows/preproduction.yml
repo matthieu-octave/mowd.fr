@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mowd-preproduction
+  group: mowd-sftp
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +23,8 @@ jobs:
         run: |
           git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
           mkdir "$RUNNER_TEMP/site"
-          git archive HEAD -- index.php home-modern.php partials indeform css js img style.css .htaccess mentions-legales.html robots.txt sitemap.xml | tar -x -C "$RUNNER_TEMP/site"
+          git archive --output="$RUNNER_TEMP/mowd-vitrine.tar" HEAD -- index.php home-modern.php partials indeform css js img style.css .htaccess mentions-legales.html robots.txt sitemap.xml
+          tar -xf "$RUNNER_TEMP/mowd-vitrine.tar" -C "$RUNNER_TEMP/site"
 
       - name: Transférer vers le répertoire de préproduction
         env:
@@ -51,3 +52,10 @@ jobs:
           put -r *
           put .htaccess
           SFTP
+
+      - name: Conserver les fichiers déployés pour la production
+        uses: actions/upload-artifact@v4
+        with:
+          name: mowd-vitrine
+          path: ${{ runner.temp }}/mowd-vitrine.tar
+          if-no-files-found: error

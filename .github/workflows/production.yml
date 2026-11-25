@@ -1,0 +1,90 @@
+name: Valider la préproduction et publier en production
+
+on:
+  workflow_dispatch:
+    inputs:
+      preproduction_run_id:
+        description: Identifiant du déploiement de préproduction que vous avez validé
+        required: true
+        type: string
+
+permissions:
+  actions: read
+
+concurrency:
+  group: mowd-sftp
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      run_id: ${{ steps.preproduction.outputs.run_id }}
+    steps:
+      - name: Vérifier le déploiement de préproduction validé
+        id: preproduction
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPRODUCTION_RUN_ID: ${{ inputs.preproduction_run_id }}
+        run: |
+          [[ "$PREPRODUCTION_RUN_ID" =~ ^[0-9]+$ ]]
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/preproduction.yml/runs?branch=main&event=workflow_dispatch&per_page=1")
+          jq -e --arg id "$PREPRODUCTION_RUN_ID" '
+            .workflow_runs[0]
+            | select((.id | tostring) == $id and .conclusion == "success")
+          ' <<< "$latest" > /dev/null || {
+            echo "::error::Indiquez le dernier déploiement réussi dans le workflow de préproduction, après avoir vérifié le site."
+            exit 1
+          }
+          echo "run_id=$PREPRODUCTION_RUN_ID" >> "$GITHUB_OUTPUT"
+
+  publier:
+    needs: verifier
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://mowd.fr/
+    steps:
+      - name: Récupérer les fichiers déployés en préproduction
+        uses: actions/download-artifact@v4
+        with:
+          name: mowd-vitrine
+          path: ${{ runner.temp }}/release
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.verifier.outputs.run_id }}
+
+      - name: Publier la vitrine par SFTP
+        env:
+          PRODUCTION_DIR: ${{ vars.PRODUCTION_DIR }}
+          SFTP_USER: ${{ vars.SFTP_USER }}
+          SFTP_PRIVATE_KEY: ${{ secrets.SFTP_PRIVATE_KEY }}
+          SFTP_KNOWN_HOSTS: ${{ vars.SFTP_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${PRODUCTION_DIR:?Répertoire de production requis}" "${SFTP_USER:?}" "${SFTP_PRIVATE_KEY:?}" "${SFTP_KNOWN_HOSTS:?}"
+          [[ "$PRODUCTION_DIR" == /home/mowdjcey/public_html ]]
+          [[ "$SFTP_USER" == mowdjcey ]]
+          umask 077
+          key="$RUNNER_TEMP/deploy-key"
+          hosts="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$SFTP_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$hosts"
+          mkdir "$RUNNER_TEMP/site"
+          tar -xf "$RUNNER_TEMP/release/mowd-vitrine.tar" -C "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          sftp -b - -P 5022 -i "$key" -o BatchMode=yes -o ConnectTimeout=20 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" "$SFTP_USER@node44-eu.n0c.com" <<SFTP
+          cd "$PRODUCTION_DIR"
+          ls .mowd-production
+          put -r *
+          put .htaccess
+          SFTP
+
+      - name: Vérifier les pages publiques
+        run: |
+          set -euo pipefail
+          for path in / /indeform/ /indeform/formpilot/; do
+            curl --fail --silent --show-error --max-time 20 "https://mowd.fr$path?deployment=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/production.html"
+            grep -qi '<title>.*\(MOWD\|Indé\|Pilot\)' "$RUNNER_TEMP/production.html"
+          done
