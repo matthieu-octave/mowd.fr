@@ -71,6 +71,7 @@ jobs:
           trap 'rm -f "$key" "$hosts"' EXIT
           printf '%s\n' "$SFTP_PRIVATE_KEY" > "$key"
           printf '%s\n' "$SFTP_KNOWN_HOSTS" > "$hosts"
+          umask 022
           mkdir "$RUNNER_TEMP/site"
           tar -xf "$RUNNER_TEMP/release/mowd-vitrine.tar" -C "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
