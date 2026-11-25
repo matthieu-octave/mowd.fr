@@ -1,13 +1,16 @@
 name: Déployer la préproduction par SFTP
 
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: mowd-sftp
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy:
