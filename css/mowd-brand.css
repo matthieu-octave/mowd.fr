@@ -1,2 +1,19 @@
 /* Lockup MOWD validé : la signature complète garde sa lisibilité dans l’en-tête et le footer. */
 html{scroll-padding-top:104px}.navbar{min-height:100px;padding:.5rem 0}.navbar-brand img{width:11.8rem}.footer-brand img{width:12rem}.hero-section{padding-top:184px}@media(max-width:991.98px){.hero-section{padding-top:153px}}@media(max-width:767.98px){html{scroll-padding-top:80px}.navbar{min-height:78px;padding:.35rem 0}.navbar-brand img{width:9.2rem}.hero-section{padding-top:126px}}
+
+/* Les deux commandes restent côte à côte, au-dessus de la partie visible du pied de page. */
+body {
+  --widget-left: max(0.5rem, env(safe-area-inset-left));
+  --widget-bottom: calc(var(--visible-footer-height, 0px) + max(0.625rem, env(safe-area-inset-bottom)));
+}
+
+body #tarteaucitronIcon.tarteaucitronIconBottomLeft {
+  bottom: var(--widget-bottom);
+  left: var(--widget-left);
+}
+
+/* Le conteneur Trustpilot est positionné par des styles injectés par Tag Manager. */
+#trustpilot-gtm-floating-wrapper {
+  bottom: var(--widget-bottom) !important;
+  left: calc(var(--widget-left) + 80px) !important;
+}

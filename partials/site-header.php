@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="/css/mowd.css">
-    <link rel="stylesheet" href="/css/mowd-brand.css">
+    <link rel="stylesheet" href="/css/mowd-brand.css?v=<?= filemtime(__DIR__ . '/../css/mowd-brand.css') ?>">
     <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.37.0/tarteaucitron.min.js"></script>
     <script>
         tarteaucitron.init({privacyUrl:'/mentions-legales.html',hashtag:'#tarteaucitron',cookieName:'tarteaucitron',orientation:'middle',groupServices:false,showAlertSmall:false,cookieslist:false,closePopup:false,showIcon:true,iconPosition:'BottomLeft',adblocker:false,DenyAllCta:true,AcceptAllCta:true,highPrivacy:true,handleBrowserDNTRequest:false,removeCredit:true,moreInfoLink:true,useExternalCss:false,useExternalJs:false,mandatory:true});
