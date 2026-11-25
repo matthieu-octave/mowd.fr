@@ -82,10 +82,34 @@ jobs:
           put .htaccess
           SFTP
 
+  controle_http:
+    name: Contrôler la vitrine publique
+    needs: publier
+    runs-on: ubuntu-latest
+    steps:
       - name: Vérifier les pages publiques
         run: |
           set -euo pipefail
           for path in / /indeform/ /indeform/formpilot/; do
-            curl --fail --silent --show-error --max-time 20 "https://mowd.fr$path?deployment=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/production.html"
-            grep -qi '<title>.*\(MOWD\|Indé\|Pilot\)' "$RUNNER_TEMP/production.html"
+            case "$path" in
+              /) title="MOWD — Agence digitale à Gandrange" ;;
+              /indeform/) title="Indé’Form — Une solution MOWD" ;;
+              /indeform/formpilot/) title="Form’Pilot — Le copilote des indépendants de la formation" ;;
+            esac
+            url="https://mowd.fr$path"
+            status=$(curl --silent --show-error --max-time 20 --retry 2 \
+              --user-agent 'MOWD-Deployment-Check/1.0 (+https://mowd.fr/)' \
+              --header 'Accept: text/html' --header 'Cache-Control: no-cache' \
+              --dump-header "$RUNNER_TEMP/headers" --output "$RUNNER_TEMP/page" \
+              --write-out '%{http_code}' "$url")
+            echo "$url — HTTP $status"
+            if [[ "$status" != 200 ]]; then
+              grep -Ei '^(server|cf-ray|cf-mitigated|content-type):' "$RUNNER_TEMP/headers" || true
+              echo "::error::Réponse HTTP $status pour $url"
+              exit 1
+            fi
+            grep -Fq "<title>$title</title>" "$RUNNER_TEMP/page" || {
+              echo "::error::Titre inattendu pour $url"
+              exit 1
+            }
           done
