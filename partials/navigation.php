@@ -7,8 +7,9 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link" href="#agence">MOWD</a></li>
                     <li class="nav-item"><a class="nav-link" href="#expertises">Expertises</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="#methode">Méthode</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#indeform">Indé’Form</a></li>
+                    <li class="nav-item"><a class="nav-link nav-product" href="#indeform">Indé’Form</a></li>
                 </ul>
                 <a class="header-contact-link" href="#contact">Parlons de votre projet</a>
             </div>

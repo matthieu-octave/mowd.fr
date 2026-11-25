@@ -14,6 +14,7 @@ require __DIR__ . '/partials/navigation.php';
     <?php require __DIR__ . '/partials/sections/hero.php'; ?>
     <?php require __DIR__ . '/partials/sections/agency.php'; ?>
     <?php require __DIR__ . '/partials/sections/expertises.php'; ?>
+    <?php require __DIR__ . '/partials/sections/services.php'; ?>
     <?php require __DIR__ . '/partials/sections/method.php'; ?>
     <?php require __DIR__ . '/partials/sections/indeform.php'; ?>
     <?php require __DIR__ . '/partials/sections/contact.php'; ?>
