@@ -60,3 +60,12 @@ body #tarteaucitronIcon.tarteaucitronIconBottomLeft {
 @media (max-width: 800px) {
   .services-layout { grid-template-columns: 1fr; }
 }
+
+.hero-copy {
+  container-type: inline-size;
+}
+.hero-copy [data-rotator] {
+  display: block;
+  white-space: nowrap;
+  font-size: min(1em, 12cqi);
+}
