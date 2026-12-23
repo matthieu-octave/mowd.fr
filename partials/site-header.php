@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/mowd.css?v=<?= filemtime(__DIR__ . '/../css/mowd.css') ?>">
     <link rel="stylesheet" href="/css/mowd-brand.css?v=<?= filemtime(__DIR__ . '/../css/mowd-brand.css') ?>">
+    <link rel="stylesheet" href="/css/mowd-cookies.css?v=<?= filemtime(__DIR__ . '/../css/mowd-cookies.css') ?>">
     <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.37.0/tarteaucitron.min.js"></script>
     <script>
         // softConsentMode : Tag Manager (Analytics, Ads, Facebook, LinkedIn, Snapchat, Trustpilot) n'est chargé qu'après accord.

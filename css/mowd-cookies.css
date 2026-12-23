@@ -1,0 +1,168 @@
+/*
+ * Bandeau et panneau cookies (tarteaucitron 1.37.0) aux couleurs de MOWD.
+ * L'outil charge sa feuille après celle-ci, avec des !important : d'où les sélecteurs longs.
+ * « Tout accepter » et « Tout refuser » doivent garder le même style (recommandation de la CNIL).
+ */
+html body #tarteaucitronRoot { font-family: inherit; }
+html body #tarteaucitronRoot a:focus-visible,
+html body #tarteaucitronRoot button:focus-visible { outline: 3px solid var(--orange-deep) !important; outline-offset: 3px; }
+
+/* Voile derrière la fenêtre */
+html body.tarteaucitron-modal-open div#tarteaucitronRoot::before,
+html body div#tarteaucitronRoot.tarteaucitronSize-middle.tarteaucitronBeforeVisible::before {
+  background: rgb(23 26 23 / 55%) !important;
+  opacity: 1;
+}
+html body #tarteaucitronRoot button#tarteaucitronBack { background: var(--ink); }
+
+/* Bandeau */
+html body #tarteaucitronRoot div#tarteaucitronAlertBig {
+  box-sizing: border-box;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+}
+html body #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert {
+  display: block !important;
+  max-height: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  color: var(--soft-ink);
+  font-size: 1rem !important;
+  line-height: 1.6;
+  text-align: left;
+}
+html body #tarteaucitronRoot #tarteaucitronAlertBig button {
+  display: inline-flex !important;
+  box-sizing: border-box;
+  width: auto !important;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0 .5rem .5rem 0 !important;
+  padding: .6rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  font-size: .93rem !important;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+html body #tarteaucitronRoot #tarteaucitronAlertBig button.tarteaucitronCTAButton { background: var(--orange); color: var(--ink); }
+html body #tarteaucitronRoot #tarteaucitronAlertBig button.tarteaucitronCTAButton:hover { background: var(--orange-deep); color: var(--white); }
+html body #tarteaucitronRoot #tarteaucitronAlertBig button#tarteaucitronCloseAlert { border-color: var(--line); background: var(--white); color: var(--green-deep); }
+html body #tarteaucitronRoot #tarteaucitronAlertBig button#tarteaucitronCloseAlert:hover { border-color: var(--green); background: var(--green-pale); }
+html body #tarteaucitronRoot #tarteaucitronAlertBig button#tarteaucitronPrivacyUrl {
+  padding-inline: .3rem;
+  background: transparent;
+  color: var(--green-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+html body #tarteaucitronRoot #tarteaucitronAlertBig button#tarteaucitronPrivacyUrl:hover { color: var(--orange-deep); }
+
+/* Accueil : fenêtre centrée */
+html body #tarteaucitronRoot.tarteaucitronSize-middle div#tarteaucitronAlertBig {
+  width: calc(100% - 2rem);
+  min-width: 0;
+  max-width: 41rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 2rem 2rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 26px 50px rgb(0 0 0 / 28%);
+}
+html body #tarteaucitronRoot.tarteaucitronSize-middle div#tarteaucitronAlertBig::before {
+  content: "Vos choix de cookies";
+  display: block;
+  margin-bottom: .8rem;
+  color: var(--ink);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+/* Mentions légales : barre en bas, alignée sur le contenu */
+html body #tarteaucitronRoot div#tarteaucitronAlertBig.tarteaucitronAlertBigBottom {
+  /* À très fort zoom, la barre défile au lieu de dépasser en haut de l'écran. */
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 1.1rem max(24px, calc((100vw - 1160px) / 2)) .6rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 30px rgb(20 31 22 / 12%);
+}
+html body #tarteaucitronRoot .tarteaucitronAlertBigBottom #tarteaucitronDisclaimerAlert { margin-bottom: .8rem; font-size: .95rem !important; }
+
+/* Panneau de réglages */
+html body #tarteaucitronRoot div#tarteaucitronServices { border-radius: 1.25rem; background: var(--white); box-shadow: 0 26px 50px rgb(0 0 0 / 28%); }
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronClosePanel {
+  top: calc(21px + .9rem);
+  right: 1.4rem !important;
+  z-index: 1;
+  width: auto;
+  min-height: 2.75rem;
+  padding: .4rem 1rem;
+  border-radius: .75rem;
+  background: var(--ink);
+  color: var(--white);
+  font-size: .85rem !important;
+  font-weight: 700;
+}
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronClosePanel:hover { background: var(--soft-ink); }
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronLine,
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronLine:hover,
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle,
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle button { background: var(--white) !important; }
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH1 { color: var(--ink); font-size: 1.45rem !important; font-weight: 800; letter-spacing: -.04em; }
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH2,
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH3,
+html body #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle button { color: var(--ink) !important; font-weight: 800 !important; }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices_mandatory .tarteaucitronH3 { color: var(--soft-ink) !important; font-weight: 400 !important; }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronInfo { border-color: var(--line); color: var(--soft-ink) !important; }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronInfo p { color: var(--soft-ink); font-weight: 400; line-height: 1.6; }
+html body #tarteaucitronRoot #tarteaucitron a,
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronPrivacyUrlDialog { background: transparent; color: var(--green-deep); text-decoration: underline; text-underline-offset: .2em; }
+html body #tarteaucitronRoot #tarteaucitron a { font-size: .8rem; }
+html body #tarteaucitronRoot #tarteaucitron a:hover,
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronPrivacyUrlDialog:hover { color: var(--orange-deep); }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button {
+  min-height: 2.75rem;
+  padding: .5rem .9rem;
+  border: 1px solid #7b877c;
+  border-radius: .75rem;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .9rem !important;
+  font-weight: 700;
+  text-shadow: none;
+}
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button:hover { border-color: var(--green); background: var(--green-pale); }
+/* Le choix actif : même style qu'il s'agisse d'accepter ou de refuser. */
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span { color: inherit; }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span::before { color: inherit; }
+
+/* Icône de réglages, en remplacement du citron */
+html body #tarteaucitronRoot #tarteaucitronIcon #tarteaucitronManager img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='24' fill='%23171a17' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M25 12a13 13 0 1 0 13 13 5 5 0 0 1-6-6 6 6 0 0 1-7-7Z' fill='%23f19224'/%3E%3Cg fill='%23171a17'%3E%3Ccircle cx='20' cy='21' r='2'/%3E%3Ccircle cx='19' cy='29' r='2'/%3E%3Ccircle cx='27' cy='26' r='2'/%3E%3Ccircle cx='28' cy='33' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (max-width: 767.98px) {
+  html body #tarteaucitronRoot div#tarteaucitronServices { border-radius: 0; box-shadow: none; }
+  html body #tarteaucitronRoot.tarteaucitronSize-middle div#tarteaucitronAlertBig { padding: 1.4rem 1.2rem .9rem; }
+  html body #tarteaucitronRoot div#tarteaucitronAlertBig.tarteaucitronAlertBigBottom { padding: .9rem 18px .4rem; }
+  html body #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert { margin-bottom: .8rem; font-size: .92rem !important; line-height: 1.5; }
+}
+@media (max-width: 991.98px) {
+  /* Place pour le bouton « Fermer » au-dessus du titre */
+  html body #tarteaucitronRoot #tarteaucitron #tarteaucitronMainLineOffset { padding-top: 4.2rem; }
+}
+@media (max-width: 480px) {
+  html body #tarteaucitronRoot #tarteaucitronAlertBig button { min-height: 2.75rem; padding-inline: .5rem; font-size: .88rem !important; }
+  html body #tarteaucitronRoot #tarteaucitronAlertBig button.tarteaucitronCTAButton { width: calc(50% - .75rem) !important; padding-inline: .2rem; white-space: nowrap; }
+  html body #tarteaucitronRoot #tarteaucitronAlertBig button#tarteaucitronPrivacyUrl { font-size: .82rem !important; }
+}
