@@ -24,6 +24,7 @@ html body #tarteaucitronRoot div#tarteaucitronAlertBig {
 }
 html body #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert {
   display: block !important;
+  max-height: none;
   margin: 0 0 1.1rem;
   padding: 0;
   color: var(--soft-ink);
@@ -86,6 +87,9 @@ html body #tarteaucitronRoot.tarteaucitronSize-middle div#tarteaucitronAlertBig:
 
 /* Mentions légales : barre en bas, alignée sur le contenu */
 html body #tarteaucitronRoot div#tarteaucitronAlertBig.tarteaucitronAlertBigBottom {
+  /* À très fort zoom, la barre défile au lieu de dépasser en haut de l'écran. */
+  max-height: 100vh;
+  overflow-y: auto;
   padding: 1.1rem max(24px, calc((100vw - 1160px) / 2)) .6rem;
   border: 0;
   border-top: 1px solid var(--line);
