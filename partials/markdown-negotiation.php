@@ -27,7 +27,10 @@ function mowdPrefersMarkdown(string $accept): bool
     }
     $markdown = $quality['text/markdown'] ?? 0.0;
 
-    return $markdown > 0 && $markdown >= ($quality['text/html'] ?? 0.0);
+    // Le type le plus précis l'emporte : text/html, puis text/*, puis */*.
+    $html = $quality['text/html'] ?? $quality['text/*'] ?? $quality['*/*'] ?? 0.0;
+
+    return $markdown > 0 && $markdown >= $html;
 }
 
 /** Transforme une adresse relative en adresse absolue, à partir de l'URL canonique. */
