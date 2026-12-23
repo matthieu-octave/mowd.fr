@@ -12,3 +12,16 @@
     ModPagespeedEnableFilters extend_cache,rewrite_images
     ModPagespeedDisableFilters combine_javascript,inline_javascript,combine_css,inline_css,inline_import_to_link
 </IfModule>
+
+# Version Markdown pour les agents (Accept: text/markdown). Les pages PHP la gèrent
+# elles-mêmes, voir partials/markdown-negotiation.php ; seule la page statique passe ici.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Accept} text/markdown [NC]
+    RewriteRule ^mentions-legales\.html$ partials/mentions-legales-markdown.php [L]
+</IfModule>
+<IfModule mod_headers.c>
+    <Files "mentions-legales.html">
+        Header append Vary Accept
+    </Files>
+</IfModule>

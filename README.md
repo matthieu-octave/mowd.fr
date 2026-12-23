@@ -24,6 +24,14 @@ Puis ouvrir `http://127.0.0.1:8080/`.
 
 Le formulaire conserve reCAPTCHA, ajoute un jeton CSRF, un champ anti-robot discret et applique le modèle Post/Redirect/Get. Pour retirer définitivement le secret des sources après déploiement, renseigner `MOWD_RECAPTCHA_SECRET` dans l'environnement de l'hébergement.
 
+## Version Markdown pour les agents
+
+Une requête `Accept: text/markdown` reçoit la page en Markdown, générée à partir de son HTML par `partials/markdown-negotiation.php`. Toute nouvelle page PHP doit inclure ce fichier avant d'afficher quoi que ce soit. L'attribut `data-markdown="ignore"` exclut un élément décoratif.
+
+```powershell
+curl.exe -i -H "Accept: text/markdown" http://127.0.0.1:8080/
+```
+
 ## Publication
 
 Cette refonte est uniquement locale. Vérifier les trois URLs, le formulaire sur une préproduction et les liens externes avant de publier.
