@@ -26,11 +26,13 @@
     <!-- Page statique : changer ?v= à chaque modification d'une de ces feuilles. -->
     <link rel="stylesheet" href="/css/mowd.css?v=20261223">
     <link rel="stylesheet" href="/css/mowd-brand.css?v=20261223">
-    <link rel="stylesheet" href="/css/mowd-legal.css?v=20261223">
+    <link rel="stylesheet" href="/css/mowd-legal.css?v=20261223b">
     <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.37.0/tarteaucitron.min.js"></script>
     <!-- Bandeau en bas, et non au centre : la page doit rester lisible avant tout choix. -->
     <script>
-        tarteaucitron.init({privacyUrl:'/mentions-legales.html',hashtag:'#tarteaucitron',cookieName:'tarteaucitron',orientation:'bottom',groupServices:false,showAlertSmall:false,cookieslist:false,closePopup:false,showIcon:true,iconPosition:'BottomLeft',adblocker:false,DenyAllCta:true,AcceptAllCta:true,highPrivacy:true,handleBrowserDNTRequest:false,removeCredit:true,moreInfoLink:true,useExternalCss:false,useExternalJs:false,mandatory:true});
+        // softConsentMode : Tag Manager (Analytics, Ads, Facebook, LinkedIn, Snapchat, Trustpilot) n'est chargé qu'après accord.
+        window.tarteaucitronCustomText = {alertBigPrivacy: 'Avec votre accord, ce site utilise des cookies de mesure d’audience et de publicité (Google, Facebook, LinkedIn, Snapchat) et affiche les avis Trustpilot.'};
+        tarteaucitron.init({softConsentMode:true,privacyUrl:'/mentions-legales.html',hashtag:'#tarteaucitron',cookieName:'tarteaucitron',orientation:'bottom',groupServices:false,showAlertSmall:false,cookieslist:false,closePopup:false,showIcon:true,iconPosition:'BottomLeft',adblocker:false,DenyAllCta:true,AcceptAllCta:true,highPrivacy:true,handleBrowserDNTRequest:false,removeCredit:true,moreInfoLink:true,useExternalCss:false,useExternalJs:false,mandatory:true});
     </script>
 </head>
 <body id="haut">
@@ -64,135 +66,101 @@
             <nav class="legal-toc" aria-labelledby="sommaire-titre">
                 <p id="sommaire-titre">Sommaire</p>
                 <ul>
-                        <li><a href="#definitions">Définitions</a></li>
-                        <li><a href="#article-1">1. Présentation du site internet</a></li>
-                        <li><a href="#article-2">2. Conditions générales d’utilisation du site et des services proposés</a></li>
-                        <li><a href="#article-3">3. Description des services fournis</a></li>
-                        <li><a href="#article-4">4. Limitations contractuelles sur les données techniques</a></li>
-                        <li><a href="#article-5">5. Propriété intellectuelle et contrefaçons</a></li>
-                        <li><a href="#article-6">6. Limitations de responsabilité</a></li>
-                        <li><a href="#article-7">7. Gestion des données personnelles</a></li>
-                        <li><a href="#article-8">8. Notification d’incident</a></li>
-                        <li><a href="#article-9">9. Liens hypertextes « cookies » et balises (“tags”) internet</a></li>
-                        <li><a href="#article-10">10. Droit applicable et attribution de juridiction</a></li>
+                    <li><a href="#article-1">1. Éditeur du site</a></li>
+                    <li><a href="#article-2">2. Hébergement</a></li>
+                    <li><a href="#article-3">3. Propriété intellectuelle</a></li>
+                    <li><a href="#article-4">4. Informations et liens externes</a></li>
+                    <li><a href="#article-5">5. Données personnelles</a></li>
+                    <li><a href="#article-6">6. Cookies et services tiers</a></li>
+                    <li><a href="#article-7">7. Droit applicable</a></li>
                 </ul>
             </nav>
             <div class="legal-text">
-                <section id="definitions" aria-labelledby="definitions-titre">
-                <h2 id="definitions-titre">Définitions</h2>
-                <p><strong>Client :</strong> tout professionnel ou personne physique capable au sens des articles 1123 et suivants du Code civil, ou personne morale, qui visite le Site objet des présentes conditions générales.<br> <strong>Prestations et Services :</strong> https://mowd.fr met à disposition des Clients :</p>
-                <p><strong>Contenu :</strong> Ensemble des éléments constituants l’information présente sur le Site, notamment textes – images – vidéos.</p>
-                <p><strong>Informations clients :</strong> Ci après dénommé « Information (s) » qui correspondent à l’ensemble des données personnelles susceptibles d’être détenues par https://mowd.fr pour la gestion de votre compte, de la gestion de la relation client et à des fins d’analyses et de statistiques.</p>
-                <p><strong>Utilisateur :</strong> Internaute se connectant, utilisant le site susnommé.</p>
-                <p><strong>Informations personnelles :</strong> « Les informations qui permettent, sous quelque forme que ce soit, directement ou non, l'identification des personnes physiques auxquelles elles s'appliquent » (article 4 de la loi n° 78-17 du 6 janvier 1978).</p>
-                <p>Les termes « données à caractère personnel », « personne concernée », « sous traitant » et « données sensibles » ont le sens défini par le Règlement Général sur la Protection des Données (RGPD : n° 2016-679)</p>
-                </section>
                 <section id="article-1" aria-labelledby="article-1-titre">
-                <h2 id="article-1-titre">1. Présentation du site internet.</h2>
-                <p>En vertu de l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé aux utilisateurs du site internet https://mowd.fr l'identité des différents intervenants dans le cadre de sa réalisation et de son suivi:</p>
+                <h2 id="article-1-titre">1. Éditeur du site</h2>
+                <p>Le site https://mowd.fr est édité par&nbsp;:</p>
                 <dl class="legal-identity">
-                <div><dt>Identité Juridique</dt><dd>MONSIEUR MATTHIEU OCTAVE PIERRE DIDIER, demeurant au 19 PL JEANNE D'ARC, 57175 GANDRANGE, immatriculée au répertoire des entreprises et établissements de l'INSEE sous le numéro 799 232 715 00026, agissant en sa qualité d'Entrepreneur individuel.</dd></div>
-                <div><dt>Responsable publication</dt><dd>Matthieu OCTAVE – <a href="mailto:matthieu.octave@gmail.com">matthieu.octave@gmail.com</a><br>Le responsable publication est une personne physique ou une personne morale.</dd></div>
-                <div><dt>Webmaster</dt><dd>Matthieu OCTAVE – <a href="mailto:contact@mowd.fr">contact@mowd.fr</a></dd></div>
-                <div><dt>Hébergeur</dt><dd>PLANETHOSTER inc. – 4416 Louis B. Mayer H7P 0G1 Laval (Québec) <a href="tel:+33805080426">0 805 080 426</a></dd></div>
-                <div><dt>Délégué à la protection des données</dt><dd>Matthieu OCTAVE – <a href="mailto:contact@mowd.fr">contact@mowd.fr</a></dd></div></dl>
-                <p class="legal-note">Les mentions légales sont issues du modèle proposé par le <a href="https://fr.orson.io/1371/generateur-mentions-legales" rel="noopener noreferrer" target="_blank">générateur gratuit offert par Orson.io</a></p>
+                <div><dt>Éditeur</dt><dd>Matthieu Pierre Didier OCTAVE, entrepreneur individuel (EI), exerçant sous le nom commercial MOWD</dd></div>
+                <div><dt>Adresse</dt><dd>19 place Jeanne d’Arc, 57175 Gandrange, France</dd></div>
+                <div><dt>Contact</dt><dd><a href="tel:+33632210290">06&nbsp;32&nbsp;21&nbsp;02&nbsp;90</a><br><a href="mailto:contact@mowd.fr">contact@mowd.fr</a></dd></div>
+                <div><dt>Immatriculation</dt><dd>Registre national des entreprises (RNE)<br>SIREN&nbsp;799&nbsp;232&nbsp;715 – SIRET&nbsp;799&nbsp;232&nbsp;715&nbsp;00026</dd></div>
+                <div><dt>TVA</dt><dd>Franchise en base de TVA</dd></div>
+                <div><dt>Directeur de la publication</dt><dd>Matthieu OCTAVE</dd></div>
+                </dl>
+                <p>Les services présentés sur le site s’adressent aux professionnels.</p>
                 </section>
                 <section id="article-2" aria-labelledby="article-2-titre">
-                <h2 id="article-2-titre">2. Conditions générales d’utilisation du site et des services proposés.</h2>
-                <p>Le Site constitue une œuvre de l’esprit protégée par les dispositions du Code de la Propriété Intellectuelle et des Réglementations Internationales applicables. Le Client ne peut en aucune manière réutiliser, céder ou exploiter pour son propre compte tout ou partie des éléments ou travaux du Site.</p>
-                <p>L’utilisation du site https://mowd.fr implique l’acceptation pleine et entière des conditions générales d’utilisation ci-après décrites. Ces conditions d’utilisation sont susceptibles d’être modifiées ou complétées à tout moment, les utilisateurs du site https://mowd.fr sont donc invités à les consulter de manière régulière.</p>
-                <p>Ce site internet est normalement accessible à tout moment aux utilisateurs. Une interruption pour raison de maintenance technique peut être toutefois décidée par https://mowd.fr, qui s’efforcera alors de communiquer préalablement aux utilisateurs les dates et heures de l’intervention. Le site web https://mowd.fr est mis à jour régulièrement par https://mowd.fr responsable. De la même façon, les mentions légales peuvent être modifiées à tout moment : elles s’imposent néanmoins à l’utilisateur qui est invité à s’y référer le plus souvent possible afin d’en prendre connaissance.</p>
+                <h2 id="article-2-titre">2. Hébergement</h2>
+                <dl class="legal-identity">
+                <div><dt>Hébergeur</dt><dd>PLANETHOSTER Inc.</dd></div>
+                <div><dt>Adresse</dt><dd>4416 Louis B. Mayer, Laval (Québec) H7P&nbsp;0G1, Canada</dd></div>
+                <div><dt>Téléphone</dt><dd><a href="tel:+33805080426">0&nbsp;805&nbsp;080&nbsp;426</a></dd></div>
+                </dl>
+                <p>L’hébergeur est une société canadienne. Le serveur qui héberge le site est situé en France.</p>
                 </section>
                 <section id="article-3" aria-labelledby="article-3-titre">
-                <h2 id="article-3-titre">3. Description des services fournis.</h2>
-                <p>Le site internet https://mowd.fr a pour objet de fournir une information concernant l’ensemble des activités de la société. https://mowd.fr s’efforce de fournir sur le site https://mowd.fr des informations aussi précises que possible. Toutefois, il ne pourra être tenu responsable des oublis, des inexactitudes et des carences dans la mise à jour, qu’elles soient de son fait ou du fait des tiers partenaires qui lui fournissent ces informations.</p>
-                <p>Toutes les informations indiquées sur le site https://mowd.fr sont données à titre indicatif, et sont susceptibles d’évoluer. Par ailleurs, les renseignements figurant sur le site https://mowd.fr ne sont pas exhaustifs. Ils sont donnés sous réserve de modifications ayant été apportées depuis leur mise en ligne.</p>
+                <h2 id="article-3-titre">3. Propriété intellectuelle</h2>
+                <p>Sauf mention contraire, les textes, les images, les logos, les éléments graphiques et le code du site appartiennent à l’éditeur ou sont utilisés avec l’autorisation de leurs titulaires. Les logiciels, polices et marques de tiers restent la propriété de leurs titulaires et sont soumis à leurs propres licences.</p>
+                <p>Toute reproduction, représentation ou adaptation, totale ou partielle, est interdite sans autorisation écrite préalable, en dehors des exceptions prévues par le Code de la propriété intellectuelle.</p>
                 </section>
                 <section id="article-4" aria-labelledby="article-4-titre">
-                <h2 id="article-4-titre">4. Limitations contractuelles sur les données techniques.</h2>
-                <p>Le site utilise la technologie JavaScript. Le site Internet ne pourra être tenu responsable de dommages matériels liés à l’utilisation du site. De plus, l’utilisateur du site s’engage à accéder au site en utilisant un matériel récent, ne contenant pas de virus et avec un navigateur de dernière génération mis-à-jour Le site https://mowd.fr est hébergé chez un prestataire sur le territoire de l’Union Européenne conformément aux dispositions du Règlement Général sur la Protection des Données (RGPD : n° 2016-679)</p>
-                <p>L’objectif est d’apporter une prestation qui assure le meilleur taux d’accessibilité. L’hébergeur assure la continuité de son service 24 Heures sur 24, tous les jours de l’année. Il se réserve néanmoins la possibilité d’interrompre le service d’hébergement pour les durées les plus courtes possibles notamment à des fins de maintenance, d’amélioration de ses infrastructures, de défaillance de ses infrastructures ou si les Prestations et Services génèrent un trafic réputé anormal.</p>
-                <p>https://mowd.fr et l’hébergeur ne pourront être tenus responsables en cas de dysfonctionnement du réseau Internet, des lignes téléphoniques ou du matériel informatique et de téléphonie lié notamment à l’encombrement du réseau empêchant l’accès au serveur.</p>
+                <h2 id="article-4-titre">4. Informations et liens externes</h2>
+                <p>Les informations du site sont données à titre indicatif et peuvent évoluer. Elles ne constituent ni un devis ni un engagement contractuel. Pour signaler une erreur, écrivez à <a href="mailto:contact@mowd.fr">contact@mowd.fr</a>.</p>
+                <p>Le site contient des liens vers des services tiers, comme LinkedIn, Facebook ou Google Agenda. L’éditeur est responsable de ce qu’il publie sur ses propres pages, mais il ne maîtrise ni le fonctionnement de ces services ni les contenus publiés par d’autres. L’utilisation que ces services font de vos données est décrite dans leurs politiques de confidentialité.</p>
                 </section>
                 <section id="article-5" aria-labelledby="article-5-titre">
-                <h2 id="article-5-titre">5. Propriété intellectuelle et contrefaçons.</h2>
-                <p>https://mowd.fr est propriétaire des droits de propriété intellectuelle et détient les droits d’usage sur tous les éléments accessibles sur le site internet, notamment les textes, images, graphismes, logos, vidéos, icônes et sons. Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de : https://mowd.fr.</p>
-                <p>Toute exploitation non autorisée du site ou de l’un quelconque des éléments qu’il contient sera considérée comme constitutive d’une contrefaçon et poursuivie conformément aux dispositions des articles L.335-2 et suivants du Code de Propriété Intellectuelle.</p>
+                <h2 id="article-5-titre">5. Données personnelles</h2>
+                <h3>5.1 Responsable du traitement</h3>
+                <p>Le responsable du traitement est Matthieu OCTAVE, entrepreneur individuel, dont les coordonnées figurent à l’article&nbsp;1. Aucun délégué à la protection des données n’a été désigné. Pour toute question sur vos données, écrivez à <a href="mailto:contact@mowd.fr">contact@mowd.fr</a>.</p>
+                <h3>5.2 Formulaire de contact et autres échanges</h3>
+                <dl class="legal-identity">
+                <div><dt>Données</dt><dd>Nom, adresse e-mail et message, nécessaires pour vous répondre. Le téléphone est facultatif.</dd></div>
+                <div><dt>Finalité</dt><dd>Répondre à votre demande, préparer un devis ou un projet et assurer le suivi de nos échanges.</dd></div>
+                <div><dt>Base légale</dt><dd>Pour une demande de devis ou de projet&nbsp;: les mesures précontractuelles prises à votre demande (article&nbsp;6.1.b du RGPD).<br>Pour les autres messages&nbsp;: l’intérêt légitime de l’éditeur à répondre aux personnes qui le contactent (article&nbsp;6.1.f du RGPD).</dd></div>
+                <div><dt>Destinataires</dt><dd>Matthieu OCTAVE et, dans la limite de leur rôle technique, les prestataires d’hébergement et de messagerie.<br>Si vous avez accepté les services de l’article&nbsp;6.3, l’envoi du formulaire peut aussi transmettre votre adresse e-mail à Google, ainsi que des empreintes numériques de votre nom, de votre adresse e-mail et de votre téléphone à Meta, pour mesurer l’audience et l’efficacité des annonces. Cette transmission repose sur votre consentement (article&nbsp;6.1.a du RGPD).</dd></div>
+                <div><dt>Conservation</dt><dd>Trois ans au maximum après votre dernier message, si aucun projet n’est engagé. Si vous devenez client, les données nécessaires sont conservées pendant la relation contractuelle, puis pendant les durées imposées par la loi, dont dix ans pour les pièces comptables.</dd></div>
+                </dl>
+                <p>Le site n’enregistre pas ces messages dans une base de données&nbsp;: ils sont transmis par e-mail. Ils ne sont pas vendus et ne servent à aucune décision automatisée.</p>
+                <p>Les mêmes finalités, bases légales et durées s’appliquent aux données que vous communiquez par e-mail, par téléphone ou en réservant un rendez-vous. Les réservations passent par Google Agenda&nbsp;: Google reçoit alors les informations que vous saisissez.</p>
+                <h3>5.3 Transferts hors de l’Union européenne</h3>
+                <p>Certains prestataires sont établis hors de l’Union européenne ou peuvent y traiter des données. L’hébergeur est établi au Canada, pays qui bénéficie d’une décision d’adéquation de la Commission européenne pour les organisations commerciales (décision&nbsp;2002/2/CE).</p>
+                <p>Google, Meta, LinkedIn, Snap et jsDelivr peuvent aussi traiter des données hors de l’Union européenne, notamment aux États-Unis ou au Royaume-Uni. Le Royaume-Uni bénéficie d’une décision d’adéquation (décision&nbsp;(UE) 2021/1772, prolongée jusqu’au 27&nbsp;décembre&nbsp;2031). Pour les États-Unis, la décision d’adéquation (UE) 2023/1795 ne couvre que les entreprises certifiées au titre du cadre de protection des données UE–États-Unis. Les autres transferts doivent reposer sur des garanties appropriées, comme les clauses contractuelles types de la Commission européenne. Pour obtenir des précisions ou une copie de ces garanties, écrivez à <a href="mailto:contact@mowd.fr">contact@mowd.fr</a>.</p>
+                <h3>5.4 Vos droits</h3>
+                <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement et, lorsque la loi le prévoit, leur portabilité. Vous pouvez retirer votre consentement à tout moment, sans effet sur les traitements déjà réalisés. Vous pouvez aussi définir des directives sur le sort de vos données après votre décès (article&nbsp;85 de la loi n°&nbsp;78-17 du 6&nbsp;janvier&nbsp;1978).</p>
+                <p><strong>Droit d’opposition&nbsp;: vous pouvez vous opposer, pour des raisons tenant à votre situation particulière, aux traitements fondés sur l’intérêt légitime, et sans motif à toute prospection commerciale.</strong></p>
+                <p>Écrivez à <a href="mailto:contact@mowd.fr">contact@mowd.fr</a> ou à l’adresse postale de l’article&nbsp;1. Vous recevrez une réponse dans un délai d’un mois. Ce délai peut être prolongé de deux mois si nécessaire, compte tenu de la complexité et du nombre de demandes&nbsp;; vous en serez alors informé, avec les raisons, dans le premier mois. Un justificatif d’identité n’est demandé qu’en cas de doute raisonnable.</p>
+                <p>Vous pouvez également adresser une réclamation à la CNIL, en ligne (<a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">https://www.cnil.fr/fr/plaintes</a>) ou par courrier&nbsp;: CNIL, Service des plaintes, 3 place de Fontenoy, 75007 Paris.</p>
                 </section>
                 <section id="article-6" aria-labelledby="article-6-titre">
-                <h2 id="article-6-titre">6. Limitations de responsabilité.</h2>
-                <p>https://mowd.fr agit en tant qu’éditeur du site. https://mowd.fr est responsable de la qualité et de la véracité du Contenu qu’il publie.</p>
-                <p>https://mowd.fr ne pourra être tenu responsable des dommages directs et indirects causés au matériel de l’utilisateur, lors de l’accès au site internet https://mowd.fr, et résultant soit de l’utilisation d’un matériel ne répondant pas aux spécifications indiquées au point 4, soit de l’apparition d’un bug ou d’une incompatibilité.</p>
-                <p>https://mowd.fr ne pourra également être tenu responsable des dommages indirects (tels par exemple qu’une perte de marché ou perte d’une chance) consécutifs à l’utilisation du site https://mowd.fr. Des espaces interactifs (possibilité de poser des questions dans l’espace contact) sont à la disposition des utilisateurs. https://mowd.fr se réserve le droit de supprimer, sans mise en demeure préalable, tout contenu déposé dans cet espace qui contreviendrait à la législation applicable en France, en particulier aux dispositions relatives à la protection des données. Le cas échéant, https://mowd.fr se réserve également la possibilité de mettre en cause la responsabilité civile et/ou pénale de l’utilisateur, notamment en cas de message à caractère raciste, injurieux, diffamant, ou pornographique, quel que soit le support utilisé (texte, photographie …).</p>
+                <h2 id="article-6-titre">6. Cookies et services tiers</h2>
+                <h3>6.1 Votre choix</h3>
+                <p>Les traceurs de mesure d’audience et de publicité ne sont chargés qu’avec votre accord. Poursuivre votre navigation ne vaut pas accord. Vous pouvez refuser aussi simplement qu’accepter, et changer d’avis à tout moment&nbsp;:</p>
+                <p><button class="button button-secondary" type="button" onclick="tarteaucitron.userInterface.openPanel()">Gérer mes cookies</button></p>
+                <p>Si vous retirez votre accord, ces services ne sont plus chargés aux pages suivantes. Les cookies et autres traceurs déjà déposés peuvent rester sur votre appareil, pour certains sans date d’expiration&nbsp;; vous pouvez les supprimer en effaçant les données du site dans les réglages de votre navigateur.</p>
+                <h3>6.2 Fonctionnement et sécurité du site</h3>
+                <dl class="legal-identity">
+                <div><dt>tarteaucitron</dt><dd>Cookie qui mémorise l’état de vos choix pendant douze mois.</dd></div>
+                <div><dt>PHPSESSID</dt><dd>Cookie de session qui protège le formulaire de contact de l’accueil contre les envois frauduleux. Il est supprimé à la fermeture du navigateur.</dd></div>
+                <div><dt>Google reCAPTCHA</dt><dd>Service qui protège le formulaire contre les robots et les abus. Il est chargé à l’ouverture de l’accueil&nbsp;: Google reçoit alors votre adresse IP et des informations sur votre navigateur, et peut déposer le cookie _GRECAPTCHA. Lorsque vous envoyez le formulaire, le site transmet aussi à Google la réponse au contrôle et votre adresse IP, afin de la vérifier.</dd></div>
+                <div><dt>jsDelivr</dt><dd>Réseau de diffusion qui fournit des fichiers techniques nécessaires à l’affichage. Il reçoit votre adresse IP et des informations sur votre navigateur (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité de jsDelivr, en anglais</a>).</dd></div>
+                </dl>
+                <p>Pour ces traitements, la base légale est l’intérêt légitime de l’éditeur à enregistrer vos choix, à protéger le formulaire contre les abus et à afficher correctement le site (article&nbsp;6.1.f du RGPD). Vous pouvez vous y opposer dans les conditions de l’article&nbsp;5.4.</p>
+                <h3>6.3 Services chargés avec votre accord</h3>
+                <p>Ces services sont chargés par Google Tag Manager, sur la base de votre consentement (article&nbsp;6.1.a du RGPD et article&nbsp;82 de la loi n°&nbsp;78-17). Un seul accord les active tous.</p>
+                <dl class="legal-identity">
+                <div><dt>Google Analytics</dt><dd>Mesure de la fréquentation du site. Une partie des données passe par un serveur Google Cloud situé aux États-Unis. Google Analytics peut déposer les cookies _ga et _ga_*, conservés deux ans au maximum (<a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">règles de confidentialité de Google</a>).</dd></div>
+                <div><dt>Google Ads</dt><dd>Mesure de l’efficacité des annonces et publicité personnalisée. Google Ads peut déposer le cookie _gcl_au, conservé 90&nbsp;jours (<a href="https://policies.google.com/technologies/ads?hl=fr" target="_blank" rel="noopener noreferrer">publicité et cookies chez Google</a>).</dd></div>
+                <div><dt>Facebook (Meta)</dt><dd>Mesure de l’efficacité des annonces et publicité personnalisée. Cookie _fbp, conservé 90&nbsp;jours.<br>L’éditeur et Meta Platforms Ireland Limited sont responsables conjoints de la collecte de ces données et de leur transmission à Meta (article&nbsp;26 du RGPD). Selon leur accord, l’éditeur vous informe de ce traitement et Meta répond aux demandes de droits sur les données qu’elle conserve ensuite (<a href="https://www.facebook.com/legal/controller_addendum" target="_blank" rel="noopener noreferrer">accord avec Meta</a>). Les coordonnées de Meta, ses bases légales et les moyens d’exercer vos droits auprès d’elle figurent dans sa <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</dd></div>
+                <div><dt>LinkedIn</dt><dd>Mesure de l’efficacité des annonces et publicité personnalisée. Cookies déposés par LinkedIn, dont bcookie (un an) et lidc (un jour), et identifiant li_adsId enregistré dans votre navigateur sans date d’expiration (<a href="https://fr.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité de LinkedIn</a>).</dd></div>
+                <div><dt>Snapchat</dt><dd>Mesure de l’efficacité des annonces et publicité personnalisée. Cookies _scid et _scid_r, conservés treize mois (<a href="https://values.snap.com/privacy/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Snap</a>).</dd></div>
+                <div><dt>Trustpilot</dt><dd>Affichage des avis clients sur l’accueil (<a href="https://fr.corporate.trustpilot.com/legal/for-reviewers/privacy-policy-end-user" target="_blank" rel="noopener noreferrer">politique de confidentialité de Trustpilot, en anglais</a>).</dd></div>
+                </dl>
+                <p>Les sociétés qui ont accès aux informations recueillies sont Google Ireland Limited (Irlande), Meta Platforms Ireland Limited (Irlande), LinkedIn Ireland Unlimited Company (Irlande), Snap Inc. (États-Unis) et Trustpilot A/S (Danemark). Ces services peuvent déposer d’autres cookies, décrits dans leurs politiques.</p>
                 </section>
                 <section id="article-7" aria-labelledby="article-7-titre">
-                <h2 id="article-7-titre">7. Gestion des données personnelles.</h2>
-                <p>Le Client est informé des réglementations concernant la communication marketing, la loi du 21 Juin 2014 pour la confiance dans l’Economie Numérique, la Loi Informatique et Liberté du 06 Août 2004 ainsi que du Règlement Général sur la Protection des Données (RGPD : n° 2016-679).</p>
-                <h3>7.1 Responsables de la collecte des données personnelles</h3>
-                <p>Pour les Données Personnelles collectées dans le cadre de la création du compte personnel de l’Utilisateur et de sa navigation sur le Site, le responsable du traitement des Données Personnelles est : MO Web Dev. https://mowd.fr est représenté par Matthieu OCTAVE, son représentant légal</p>
-                <p>En tant que responsable du traitement des données qu’il collecte, https://mowd.fr s’engage à respecter le cadre des dispositions légales en vigueur. Il lui appartient notamment au Client d’établir les finalités de ses traitements de données, de fournir à ses prospects et clients, à partir de la collecte de leurs consentements, une information complète sur le traitement de leurs données personnelles et de maintenir un registre des traitements conforme à la réalité. Chaque fois que https://mowd.fr traite des Données Personnelles, https://mowd.fr prend toutes les mesures raisonnables pour s’assurer de l’exactitude et de la pertinence des Données Personnelles au regard des finalités pour lesquelles https://mowd.fr les traite.</p>
-                <h3>7.2 Finalité des données collectées</h3>
-                <p>https://mowd.fr est susceptible de traiter tout ou partie des données :</p>
-                <ul>
-                <li>pour permettre la navigation sur le Site et la gestion et la traçabilité des prestations et services commandés par l’utilisateur : données de connexion et d’utilisation du Site, facturation, historique des commandes, etc.</li>
-                <li>pour prévenir et lutter contre la fraude informatique (spamming, hacking…) : matériel informatique utilisé pour la navigation, l’adresse IP, le mot de passe (hashé)</li>
-                <li>pour améliorer la navigation sur le Site : données de connexion et d’utilisation</li>
-                <li>pour mener des enquêtes de satisfaction facultatives sur https://mowd.fr : adresse email</li>
-                <li>pour mener des campagnes de communication (sms, mail) : numéro de téléphone, adresse email</li>
-                </ul>
-                <p>https://mowd.fr ne commercialise pas vos données personnelles qui sont donc uniquement utilisées par nécessité ou à des fins statistiques et d’analyses.</p>
-                <h3>7.3 Droit d’accès, de rectification et d’opposition</h3>
-                <p>Conformément à la réglementation européenne en vigueur, les Utilisateurs de https://mowd.fr disposent des droits suivants :</p>
-                <ul>
-                <li>droit d'accès (article 15 RGPD) et de rectification (article 16 RGPD), de mise à jour, de complétude des données des Utilisateurs droit de verrouillage ou d’effacement des données des Utilisateurs à caractère personnel (article 17 du RGPD), lorsqu’elles sont inexactes, incomplètes, équivoques, périmées, ou dont la collecte, l'utilisation, la communication ou la conservation est interdite</li>
-                <li>droit de retirer à tout moment un consentement (article 13-2c RGPD)</li>
-                <li>droit à la limitation du traitement des données des Utilisateurs (article 18 RGPD)</li>
-                <li>droit d’opposition au traitement des données des Utilisateurs (article 21 RGPD)</li>
-                <li>droit à la portabilité des données que les Utilisateurs auront fournies, lorsque ces données font l’objet de traitements automatisés fondés sur leur consentement ou sur un contrat (article 20 RGPD)</li>
-                <li>droit de définir le sort des données des Utilisateurs après leur mort et de choisir à qui https://mowd.fr devra communiquer (ou non) ses données à un tiers qu’ils aura préalablement désigné</li>
-                </ul>
-                <p>Dès que https://mowd.fr a connaissance du décès d’un Utilisateur et à défaut d’instructions de sa part, https://mowd.fr s’engage à détruire ses données, sauf si leur conservation s’avère nécessaire à des fins probatoires ou pour répondre à une obligation légale.</p>
-                <p>Si l’Utilisateur souhaite savoir comment https://mowd.fr utilise ses Données Personnelles, demander à les rectifier ou s’oppose à leur traitement, l’Utilisateur peut contacter https://mowd.fr par écrit à l’adresse suivante :</p>
-                <address>MO Web Dev – DPO, Matthieu OCTAVE<br>19 Place Jeanne d'Arc 57175 Gandrange.</address>
-                <p>Dans ce cas, l’Utilisateur doit indiquer les Données Personnelles qu’il souhaiterait que https://mowd.fr corrige, mette à jour ou supprime, en s’identifiant précisément avec une copie d’une pièce d’identité (carte d’identité ou passeport).</p>
-                <p>Les demandes de suppression de Données Personnelles seront soumises aux obligations qui sont imposées à https://mowd.fr par la loi, notamment en matière de conservation ou d’archivage des documents. Enfin, les Utilisateurs de https://mowd.fr peuvent déposer une réclamation auprès des autorités de contrôle, et notamment de la CNIL (<a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">https://www.cnil.fr/fr/plaintes</a>).</p>
-                <h3>7.4 Non-communication des données personnelles</h3>
-                <p>https://mowd.fr s’interdit de traiter, héberger ou transférer les Informations collectées sur ses Clients vers un pays situé en dehors de l’Union européenne ou reconnu comme « non adéquat » par la Commission européenne sans en informer préalablement le client. Pour autant, https://mowd.fr reste libre du choix de ses sous-traitants techniques et commerciaux à la condition qu’il présentent les garanties suffisantes au regard des exigences du Règlement Général sur la Protection des Données (RGPD : n° 2016-679).</p>
-                <p>https://mowd.fr s’engage à prendre toutes les précautions nécessaires afin de préserver la sécurité des Informations et notamment qu’elles ne soient pas communiquées à des personnes non autorisées. Cependant, si un incident impactant l’intégrité ou la confidentialité des Informations du Client est portée à la connaissance de https://mowd.fr, celle-ci devra dans les meilleurs délais informer le Client et lui communiquer les mesures de corrections prises. Par ailleurs https://mowd.fr ne collecte aucune « données sensibles ».</p>
-                <p>Les Données Personnelles de l’Utilisateur peuvent être traitées par des filiales de https://mowd.fr et des sous-traitants (prestataires de services), exclusivement afin de réaliser les finalités de la présente politique.</p>
-                <p>Dans la limite de leurs attributions respectives et pour les finalités rappelées ci-dessus, les principales personnes susceptibles d’avoir accès aux données des Utilisateurs de https://mowd.fr sont principalement les agents de notre service client.</p>
-                </section>
-                <section id="article-8" aria-labelledby="article-8-titre">
-                <h2 id="article-8-titre">8. Notification d’incident</h2>
-                <p>Quels que soient les efforts fournis, aucune méthode de transmission sur Internet et aucune méthode de stockage électronique n'est complètement sûre. Nous ne pouvons en conséquence pas garantir une sécurité absolue. Si nous prenions connaissance d'une brèche de la sécurité, nous avertirions les utilisateurs concernés afin qu'ils puissent prendre les mesures appropriées. Nos procédures de notification d’incident tiennent compte de nos obligations légales, qu'elles se situent au niveau national ou européen. Nous nous engageons à informer pleinement nos clients de toutes les questions relevant de la sécurité de leur compte et à leur fournir toutes les informations nécessaires pour les aider à respecter leurs propres obligations réglementaires en matière de reporting.</p>
-                <p>Aucune information personnelle de l'utilisateur du site https://mowd.fr n'est publiée à l'insu de l'utilisateur, échangée, transférée, cédée ou vendue sur un support quelconque à des tiers. Seule l'hypothèse du rachat de https://mowd.fr et de ses droits permettrait la transmission des dites informations à l'éventuel acquéreur qui serait à son tour tenu de la même obligation de conservation et de modification des données vis à vis de l'utilisateur du site https://mowd.fr.</p>
-                <h3>Sécurité</h3>
-                <p>Pour assurer la sécurité et la confidentialité des Données Personnelles et des Données Personnelles de Santé, https://mowd.fr utilise des réseaux protégés par des dispositifs standards tels que par pare-feu, la pseudonymisation, l’encryption et mot de passe.</p>
-                <p>Lors du traitement des Données Personnelles, https://mowd.fr prend toutes les mesures raisonnables visant à les protéger contre toute perte, utilisation détournée, accès non autorisé, divulgation, altération ou destruction.</p>
-                </section>
-                <section id="article-9" aria-labelledby="article-9-titre">
-                <h2 id="article-9-titre">9. Liens hypertextes « cookies » et balises (“tags”) internet</h2>
-                <p>Le site https://mowd.fr contient un certain nombre de liens hypertextes vers d’autres sites, mis en place avec l’autorisation de https://mowd.fr. Cependant, https://mowd.fr n’a pas la possibilité de vérifier le contenu des sites ainsi visités, et n’assumera en conséquence aucune responsabilité de ce fait.</p>
-                <p>Sauf si vous décidez de désactiver les cookies, vous acceptez que le site puisse les utiliser. Vous pouvez à tout moment désactiver ces cookies et ce gratuitement à partir des possibilités de désactivation qui vous sont offertes et rappelées ci-après, sachant que cela peut réduire ou empêcher l’accessibilité à tout ou partie des Services proposés par le site.</p>
-                <h3>9.1. « COOKIES »</h3>
-                <p>Un « cookie » est un petit fichier d’information envoyé sur le navigateur de l’Utilisateur et enregistré au sein du terminal de l’Utilisateur (ex : ordinateur, smartphone), (ci-après « Cookies »). Ce fichier comprend des informations telles que le nom de domaine de l’Utilisateur, le fournisseur d’accès Internet de l’Utilisateur, le système d’exploitation de l’Utilisateur, ainsi que la date et l’heure d’accès. Les Cookies ne risquent en aucun cas d’endommager le terminal de l’Utilisateur.</p>
-                <p>https://mowd.fr est susceptible de traiter les informations de l’Utilisateur concernant sa visite du Site, telles que les pages consultées, les recherches effectuées. Ces informations permettent à https://mowd.fr d’améliorer le contenu du Site, de la navigation de l’Utilisateur.</p>
-                <p>Les Cookies facilitant la navigation et/ou la fourniture des services proposés par le Site, l’Utilisateur peut configurer son navigateur pour qu’il lui permette de décider s’il souhaite ou non les accepter de manière à ce que des Cookies soient enregistrés dans le terminal ou, au contraire, qu’ils soient rejetés, soit systématiquement, soit selon leur émetteur. L’Utilisateur peut également configurer son logiciel de navigation de manière à ce que l’acceptation ou le refus des Cookies lui soient proposés ponctuellement, avant qu’un Cookie soit susceptible d’être enregistré dans son terminal. https://mowd.fr informe l’Utilisateur que, dans ce cas, il se peut que les fonctionnalités de son logiciel de navigation ne soient pas toutes disponibles.</p>
-                <p>Si l’Utilisateur refuse l’enregistrement de Cookies dans son terminal ou son navigateur, ou si l’Utilisateur supprime ceux qui y sont enregistrés, l’Utilisateur est informé que sa navigation et son expérience sur le Site peuvent être limitées. Cela pourrait également être le cas lorsque https://mowd.fr ou l’un de ses prestataires ne peut pas reconnaître, à des fins de compatibilité technique, le type de navigateur utilisé par le terminal, les paramètres de langue et d’affichage ou le pays depuis lequel le terminal semble connecté à Internet.</p>
-                <p>Le cas échéant, https://mowd.fr décline toute responsabilité pour les conséquences liées au fonctionnement dégradé du Site et des services éventuellement proposés par https://mowd.fr, résultant (i) du refus de Cookies par l’Utilisateur (ii) de l’impossibilité pour https://mowd.fr d’enregistrer ou de consulter les Cookies nécessaires à leur fonctionnement du fait du choix de l’Utilisateur. Pour la gestion des Cookies et des choix de l’Utilisateur, la configuration de chaque navigateur est différente. Elle est décrite dans le menu d’aide du navigateur, qui permettra de savoir de quelle manière l’Utilisateur peut modifier ses souhaits en matière de Cookies.</p>
-                <p>À tout moment, l’Utilisateur peut faire le choix d’exprimer et de modifier ses souhaits en matière de Cookies. https://mowd.fr pourra en outre faire appel aux services de prestataires externes pour l’aider à recueillir et traiter les informations décrites dans cette section.</p>
-                <p>Enfin, en cliquant sur les icônes dédiées aux réseaux sociaux Twitter, Facebook, Linkedin et Google Plus figurant sur le Site de https://mowd.fr ou dans son application mobile et si l’Utilisateur a accepté le dépôt de cookies en poursuivant sa navigation sur le Site Internet ou l’application mobile de https://mowd.fr, Twitter, Facebook, Linkedin et Google Plus peuvent également déposer des cookies sur vos terminaux (ordinateur, tablette, téléphone portable).</p>
-                <p>Ces types de cookies ne sont déposés sur vos terminaux qu’à condition que vous y consentiez, en continuant votre navigation sur le Site Internet ou l’application mobile de https://mowd.fr. À tout moment, l’Utilisateur peut néanmoins revenir sur son consentement à ce que https://mowd.fr dépose ce type de cookies.</p>
-                <h3>Article 9.2. BALISES (“TAGS”) INTERNET</h3>
-                <p>https://mowd.fr peut employer occasionnellement des balises Internet (également appelées « tags », ou balises d’action, GIF à un pixel, GIF transparents, GIF invisibles et GIF un à un) et les déployer par l’intermédiaire d’un partenaire spécialiste d’analyses Web susceptible de se trouver (et donc de stocker les informations correspondantes, y compris l’adresse IP de l’Utilisateur) dans un pays étranger.</p>
-                <p>Ces balises sont placées à la fois dans les publicités en ligne permettant aux internautes d’accéder au Site, et sur les différentes pages de celui-ci.</p>
-                <p>Cette technologie permet à https://mowd.fr d’évaluer les réponses des visiteurs face au Site et l’efficacité de ses actions (par exemple, le nombre de fois où une page est ouverte et les informations consultées), ainsi que l’utilisation de ce Site par l’Utilisateur.</p>
-                <p>Le prestataire externe pourra éventuellement recueillir des informations sur les visiteurs du Site et d’autres sites Internet grâce à ces balises, constituer des rapports sur l’activité du Site à l’attention de https://mowd.fr, et fournir d’autres services relatifs à l’utilisation de celui-ci et d’Internet.</p>
-                </section>
-                <section id="article-10" aria-labelledby="article-10-titre">
-                <h2 id="article-10-titre">10. Droit applicable et attribution de juridiction.</h2>
-                <p>Tout litige en relation avec l’utilisation du site https://mowd.fr est soumis au droit français. En dehors des cas où la loi ne le permet pas, il est fait attribution exclusive de juridiction aux tribunaux compétents de Thionville</p>
+                <h2 id="article-7-titre">7. Droit applicable</h2>
+                <p>Le site et les présentes mentions sont soumis au droit français. En cas de litige, les tribunaux compétents sont déterminés par les règles de droit commun.</p>
+                <p class="legal-note">Dernière mise à jour&nbsp;: 23 décembre 2026.</p>
                 </section>
             </div>
         </div>
