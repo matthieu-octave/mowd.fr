@@ -100,6 +100,9 @@
 .legal-contact dt { color: var(--green-deep); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .legal-contact dd { margin: .3rem 0 0; font-weight: 600; }
 
+/* Bandeau cookies : garder « Tout accepter » et « Tout refuser » côte à côte. */
+body #tarteaucitronRoot .tarteaucitronAlertBigBottom #tarteaucitronDisclaimerAlert { display: block !important; }
+
 @media (max-width: 991.98px) {
   .legal-head { padding-top: 153px; }
   .legal-layout { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; }
@@ -116,6 +119,8 @@
   .legal-contact dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
+  .legal-text h2, .legal-text h3 { break-after: avoid; }
+  .legal-identity > div, .legal-contact { break-inside: avoid; }
   .skip-link, .site-header, .legal-toc, .back-to-top, .site-footer { display: none; }
   #tarteaucitronRoot { display: none !important; }
   .legal-head { padding: 0 0 1rem; background: none; color: #000; }
