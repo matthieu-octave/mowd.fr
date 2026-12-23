@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Indé’Form imagine des outils cohérents et concrets pour les indépendants de la formation.">
   <meta name="theme-color" content="#171a17"><title>Indé’Form — Une solution MOWD</title>
-  <link rel="canonical" href="https://mowd.fr/indeform/"><link rel="icon" type="image/svg+xml" href="/img/brand-proposals/mowd-mark-graphiste.svg"><link rel="stylesheet" href="./assets/indeform.css"><link rel="stylesheet" href="./assets/mowd-brand.css">
+  <link rel="canonical" href="https://mowd.fr/indeform/"><link rel="icon" type="image/svg+xml" href="/img/brand-proposals/mowd-mark-graphiste.svg"><link rel="preload" href="/css/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="./assets/indeform.css?v=<?= filemtime(__DIR__ . '/assets/indeform.css') ?>"><link rel="stylesheet" href="./assets/mowd-brand.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

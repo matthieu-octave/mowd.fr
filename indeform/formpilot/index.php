@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Form’Pilot est le copilote des indépendants de la formation : interventions, planning et préparation de facturation.">
   <meta name="theme-color" content="#171a17"><title>Form’Pilot — Le copilote des indépendants de la formation</title>
-  <link rel="canonical" href="https://mowd.fr/indeform/formpilot/"><link rel="stylesheet" href="./assets/formpilot.css">
+  <link rel="canonical" href="https://mowd.fr/indeform/formpilot/"><link rel="preload" href="/css/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="./assets/formpilot.css?v=<?= filemtime(__DIR__ . '/assets/formpilot.css') ?>">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

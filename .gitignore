@@ -16,6 +16,11 @@
 !/css/
 /css/*
 !/css/mowd*.css
+!/css/fonts.css
+!/css/fonts/
+/css/fonts/*
+!/css/fonts/inter-latin-wght-normal.woff2
+!/css/fonts/OFL.txt
 !/js/
 /js/*
 !/js/mowd.js
@@ -29,6 +34,7 @@
 !/img/logo_ext_blanc.svg
 !/img/logo_ext_noir.svg
 !/img/couverture-google.jpg
+!/img/mowd-partage.png
 !/style.css
 !/img/header-bg.jpg
 !/img/map-image.png
