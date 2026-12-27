@@ -36,6 +36,12 @@ php -S 127.0.0.1:8080
 
 La console du navigateur doit afficher `Datadog flag mowd-onboarding-test: true`.
 
+## Mesure des performances Datadog (RUM)
+
+`js/mowd-rum.php` déclare le service « Datadog RUM » dans tarteaucitron, sur l'accueil et les mentions légales. Le SDK n'est chargé qu'après accord du visiteur. Le script reste vide sans `DD_RUM_CLIENT_TOKEN` dans l'environnement de l'hébergement. Ce jeton est propre à l'application RUM `mowd.fr` : il est distinct de `DD_CLIENT_TOKEN` et ne doit pas non plus figurer dans un fichier suivi.
+
+L'environnement Datadog vaut `production` sur `mowd.fr`, sinon `DD_ENV`, ou `preproduction` par défaut. Les landing pages `indeform/` ne sont pas mesurées, faute de gestion du consentement.
+
 ## Version Markdown pour les agents
 
 Une requête `Accept: text/markdown` reçoit la page en Markdown, générée à partir de son HTML par `partials/markdown-negotiation.php`. Toute nouvelle page PHP doit inclure ce fichier avant d'afficher quoi que ce soit. L'attribut `data-markdown="ignore"` exclut un élément décoratif.

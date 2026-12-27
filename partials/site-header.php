@@ -29,7 +29,7 @@
     <script src="https://cdn.jsdelivr.net/npm/tarteaucitronjs@1.37.0/tarteaucitron.min.js"></script>
     <script>
         // softConsentMode : Tag Manager (Analytics, Ads, Facebook, LinkedIn, Snapchat, Trustpilot) n'est chargé qu'après accord.
-        window.tarteaucitronCustomText = {alertBigPrivacy: 'Avec votre accord, ce site utilise des cookies de mesure d’audience et de publicité (Google, Facebook, LinkedIn, Snapchat) et affiche les avis Trustpilot.'};
+        window.tarteaucitronCustomText = {alertBigPrivacy: 'Avec votre accord, ce site utilise des cookies de mesure d’audience, de performance et de publicité (Google, Datadog, Facebook, LinkedIn, Snapchat) et affiche les avis Trustpilot.'};
         tarteaucitron.init({softConsentMode:true,privacyUrl:'/mentions-legales.html',hashtag:'#tarteaucitron',cookieName:'tarteaucitron',orientation:'middle',groupServices:false,showAlertSmall:false,cookieslist:false,closePopup:false,showIcon:true,iconPosition:'BottomLeft',adblocker:false,DenyAllCta:true,AcceptAllCta:true,highPrivacy:true,handleBrowserDNTRequest:false,removeCredit:true,moreInfoLink:true,useExternalCss:false,useExternalJs:false,mandatory:true});
     </script>
     <script src="https://www.google.com/recaptcha/api.js?hl=fr" async defer></script>

@@ -25,6 +25,7 @@
 /js/*
 !/js/mowd.js
 !/js/mowd-flags.js
+!/js/mowd-rum.php
 !/js/jquery.easing.min.js
 !/js/scripts.js
 !/img/
