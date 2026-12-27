@@ -24,6 +24,18 @@ Puis ouvrir `http://127.0.0.1:8080/`.
 
 Le formulaire conserve reCAPTCHA, ajoute un jeton CSRF, un champ anti-robot discret et applique le modèle Post/Redirect/Get. Pour retirer définitivement le secret des sources après déploiement, renseigner `MOWD_RECAPTCHA_SECRET` dans l'environnement de l'hébergement.
 
+## Feature flags Datadog
+
+`partials/feature-flags.php` charge le SDK Datadog, et `js/mowd-flags.js` évalue le flag de test `mowd-onboarding-test`. Rien n'est chargé sans `DD_ENV` et `DD_CLIENT_TOKEN` dans l'environnement, ni sur `mowd.fr`. Ne jamais écrire le client token dans un fichier suivi.
+
+```powershell
+$env:DD_ENV = "dev"
+$env:DD_CLIENT_TOKEN = Read-Host "Client token Datadog"
+php -S 127.0.0.1:8080
+```
+
+La console du navigateur doit afficher `Datadog flag mowd-onboarding-test: true`.
+
 ## Version Markdown pour les agents
 
 Une requête `Accept: text/markdown` reçoit la page en Markdown, générée à partir de son HTML par `partials/markdown-negotiation.php`. Toute nouvelle page PHP doit inclure ce fichier avant d'afficher quoi que ce soit. L'attribut `data-markdown="ignore"` exclut un élément décoratif.
