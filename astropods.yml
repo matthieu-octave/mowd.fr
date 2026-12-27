@@ -1,0 +1,7 @@
+spec: blueprint/v1
+name: t42
+
+agent:
+  build:
+    context: .
+    dockerfile: Dockerfile
