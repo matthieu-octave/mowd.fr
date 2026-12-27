@@ -2,6 +2,7 @@
 <a class="back-to-top" href="#haut" aria-label="Retour en haut" data-back-to-top>↑</a>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="/js/mowd.js?v=<?= filemtime(__DIR__ . '/../js/mowd.js') ?>" defer></script>
+<?php require __DIR__ . '/feature-flags.php'; ?>
 <script>tarteaucitron.user.googletagmanagerId='GTM-P9D4GTQC';(tarteaucitron.job=tarteaucitron.job||[]).push('googletagmanager');</script>
 </body>
 </html>
