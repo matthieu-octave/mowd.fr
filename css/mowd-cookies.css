@@ -98,12 +98,14 @@ html body #tarteaucitronRoot div#tarteaucitronAlertBig.tarteaucitronAlertBigBott
 html body #tarteaucitronRoot .tarteaucitronAlertBigBottom #tarteaucitronDisclaimerAlert { margin-bottom: .8rem; font-size: .95rem !important; }
 
 /* Panneau de réglages */
-html body #tarteaucitronRoot div#tarteaucitronServices { border-radius: 1.25rem; background: var(--white); box-shadow: 0 26px 50px rgb(0 0 0 / 28%); }
+/* La bordure haute réserve la place de « Fermer » : le contenu défile dessous sans le toucher. */
+html body #tarteaucitronRoot div#tarteaucitronServices { box-sizing: border-box; border-top: 4rem solid var(--white); border-radius: 1.25rem; background: var(--white); box-shadow: 0 26px 50px rgb(0 0 0 / 28%); }
 html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronClosePanel {
-  top: calc(21px + .9rem);
+  top: calc(21px + .7rem);
   right: 1.4rem !important;
   z-index: 1;
   width: auto;
+  box-sizing: border-box;
   min-height: 2.75rem;
   padding: .4rem 1rem;
   border-radius: .75rem;
@@ -117,6 +119,7 @@ html body #tarteaucitronRoot #tarteaucitron .tarteaucitronLine,
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronLine:hover,
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle,
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronTitle button { background: var(--white) !important; }
+html body #tarteaucitronRoot #tarteaucitron #tarteaucitronMainLineOffset { padding-top: 0; }
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH1 { color: var(--ink); font-size: 1.45rem !important; font-weight: 800; letter-spacing: -.04em; }
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH2,
 html body #tarteaucitronRoot #tarteaucitron .tarteaucitronH3,
@@ -130,6 +133,7 @@ html body #tarteaucitronRoot #tarteaucitron a { font-size: .8rem; }
 html body #tarteaucitronRoot #tarteaucitron a:hover,
 html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronPrivacyUrlDialog:hover { color: var(--orange-deep); }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button {
+  box-sizing: border-box;
   min-height: 2.75rem;
   padding: .5rem .9rem;
   border: 1px solid #7b877c;
@@ -145,6 +149,19 @@ html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitro
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span { color: inherit; }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span::before { color: inherit; }
+html body #tarteaucitronRoot #tarteaucitron div#tarteaucitronSave { background: var(--white); }
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronSaveButton {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: .93rem !important;
+  font-weight: 800;
+}
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronSaveButton:hover { background: var(--orange-deep); color: var(--white); }
 
 /* Icône de réglages, en remplacement du citron */
 html body #tarteaucitronRoot #tarteaucitronIcon #tarteaucitronManager img {
@@ -156,10 +173,6 @@ html body #tarteaucitronRoot #tarteaucitronIcon #tarteaucitronManager img {
   html body #tarteaucitronRoot.tarteaucitronSize-middle div#tarteaucitronAlertBig { padding: 1.4rem 1.2rem .9rem; }
   html body #tarteaucitronRoot div#tarteaucitronAlertBig.tarteaucitronAlertBigBottom { padding: .9rem 18px .4rem; }
   html body #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronDisclaimerAlert { margin-bottom: .8rem; font-size: .92rem !important; line-height: 1.5; }
-}
-@media (max-width: 991.98px) {
-  /* Place pour le bouton « Fermer » au-dessus du titre */
-  html body #tarteaucitronRoot #tarteaucitron #tarteaucitronMainLineOffset { padding-top: 4.2rem; }
 }
 @media (max-width: 480px) {
   html body #tarteaucitronRoot #tarteaucitronAlertBig button { min-height: 2.75rem; padding-inline: .5rem; font-size: .88rem !important; }
