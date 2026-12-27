@@ -104,6 +104,7 @@ html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronClosePanel {
   right: 1.4rem !important;
   z-index: 1;
   width: auto;
+  box-sizing: border-box;
   min-height: 2.75rem;
   padding: .4rem 1rem;
   border-radius: .75rem;
@@ -130,6 +131,7 @@ html body #tarteaucitronRoot #tarteaucitron a { font-size: .8rem; }
 html body #tarteaucitronRoot #tarteaucitron a:hover,
 html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronPrivacyUrlDialog:hover { color: var(--orange-deep); }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button {
+  box-sizing: border-box;
   min-height: 2.75rem;
   padding: .5rem .9rem;
   border: 1px solid #7b877c;
@@ -145,6 +147,19 @@ html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitro
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span { color: inherit; }
 html body #tarteaucitronRoot #tarteaucitron #tarteaucitronServices .tarteaucitronAsk button span::before { color: inherit; }
+html body #tarteaucitronRoot #tarteaucitron div#tarteaucitronSave { background: var(--white); }
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronSaveButton {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  border: 0;
+  border-radius: .75rem;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: .93rem !important;
+  font-weight: 800;
+}
+html body #tarteaucitronRoot #tarteaucitron button#tarteaucitronSaveButton:hover { background: var(--orange-deep); color: var(--white); }
 
 /* Icône de réglages, en remplacement du citron */
 html body #tarteaucitronRoot #tarteaucitronIcon #tarteaucitronManager img {
